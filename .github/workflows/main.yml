@@ -57,6 +57,8 @@ jobs:
           platform="Android"
           runnable=true
           export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
           export_path="../DeadFrequency.apk"
           [preset.0.options]
           gradle_build/use_gradle_build=false
@@ -985,8 +987,8 @@ jobs:
             black.albedo_color = Color.BLACK
             black.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
             figure(ghost, black, black)
-            for c in ghost.get_children():
-              c.material_override = black
+            for child in ghost.get_children():
+              child.material_override = black
             for s in [-1, 1]:
               var eye = MeshInstance3D.new()
               var dot = SphereMesh.new()
