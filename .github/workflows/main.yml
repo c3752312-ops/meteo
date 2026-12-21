@@ -7,6 +7,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -1411,6 +1413,15 @@ jobs:
           if grep -qE "SCRIPT ERROR|SHADER ERROR" run.log; then exit 1; fi
           godot --headless --path game --export-debug "Android" "$PWD/DeadFrequency.apk"
           test -f DeadFrequency.apk
+          unzip -tq DeadFrequency.apk
+          ls -l DeadFrequency.apk
+
+      - name: APK в Releases (без zip)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" DeadFrequency.apk \
+            --repo "$GITHUB_REPOSITORY" --title "Сборка ${{ github.run_number }}" --notes "APK для Android"
 
       - uses: actions/upload-artifact@v4
         with:
